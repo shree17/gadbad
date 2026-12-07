@@ -309,7 +309,7 @@ h1{font-size:34px;margin:0;letter-spacing:-.03em;line-height:1.1;padding-top:12p
     }
     var txt=shareText();
     $('sharetxt').textContent=txt;
-    $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
+    $('wa').href='https://api.whatsapp.com/send?text='+encodeURIComponent(txt);
     $('copy').textContent='Copy result';
     $('statsbox').style.display=practice?'none':'';
     if(!practice)renderStats(loadStats());
