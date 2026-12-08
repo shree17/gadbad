@@ -1,7 +1,7 @@
 {
   "name": "Gadbad: daily swap puzzle",
   "short_name": "Gadbad",
-  "description": "Five things, jumbled. Swap two at a time to find the secret order. A new themed puzzle every day.",
+  "description": "Six things, jumbled. Swap two at a time to find the secret order. A new themed puzzle every day.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
