@@ -5,9 +5,26 @@
   var SITE='https://shree17.github.io/gadbad/';
   var LAUNCH=Date.UTC(2026,11,7); // puzzle #1
   var DIST_MAX=12;                // longest game shown in the distribution chart
-  // Days #1 and #2 were launched with 5 items and 10 swaps. Every later day,
-  // and practice, uses 6 items and 12 swaps. Keep this so old saved games load.
-  function rulesFor(day){return day&&day<=2?{n:5,max:10}:{n:6,max:12}}
+  // Day #1 was played with 5 items and 10 swaps. Every later day, and practice,
+  // uses 6 items and 12 swaps. Keep this so old saved games still load.
+  function rulesFor(day){return day===1?{n:5,max:10}:{n:6,max:12}}
+  // Day #2 started out with 5 items and was switched to 6 the same day. Anyone
+  // who finished the 5-item version gets a fresh go, and that result is taken
+  // back out of their stats so it isn't counted twice.
+  function resetOldDay2(s){
+    var td=s.today;
+    if(!td||td.day!==2||!td.cur||td.cur.length!==5)return false;
+    if(td.status==='won'){
+      var old=s.streak;
+      s.played=Math.max(0,s.played-1);s.wins=Math.max(0,s.wins-1);
+      if(s.dist[td.seq.length])s.dist[td.seq.length]--;
+      if(s.lastWin===2){s.streak=Math.max(0,old-1);s.lastWin=s.streak>0?1:0;if(s.best===old&&old>s.streak)s.best=Math.max(s.streak,old-1)}
+    }else if(td.status==='lost'){
+      s.played=Math.max(0,s.played-1);s.fails=Math.max(0,(s.fails||0)-1);
+      s.streak=s.lastWin===1?Math.max(1,s.streak):0;
+    }
+    s.today=null;return true;
+  }
   var $=function(id){return document.getElementById(id)};
 
   if(location.hash==='#reset'){try{localStorage.removeItem(KEY);localStorage.removeItem(SEEN)}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
@@ -93,7 +110,9 @@
     do{cur=shuffle(ids,r)}while(same(cur,secret));
     startScore=score();seq=[];sel=null;over=false;status='play';
     if(!prac){
-      var st=loadStats(),td=st.today;
+      var st=loadStats();
+      if(dayNum===2&&resetOldDay2(st))saveStats(st);
+      var td=st.today;
       if(td&&td.day===dayNum&&td.cur&&td.cur.length===N){cur=td.cur.slice();seq=td.seq.slice();startScore=td.s0;status=td.status}
     }
     $('board').classList.remove('won');

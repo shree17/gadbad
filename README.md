@@ -25,7 +25,7 @@ Play: https://shree17.github.io/gadbad/
 
 ## Adding themes
 
-Add new entries to the **end** of `js/themes.js` (reordering changes which set each day gets). Each theme needs exactly 6 items with distinct emoji. Never change the first 5 items of an existing theme: days #1 and #2 used 5 items and 10 swaps, and saved games for those days depend on them. Stick to emoji from 2019 or older so they show up on older phones.
+Add new entries to the **end** of `js/themes.js` (reordering changes which set each day gets). Each theme needs exactly 6 items with distinct emoji. Never change the first 5 items of the Food theme: day #1 used 5 items and 10 swaps, and saved games for that day depend on them. Stick to emoji from 2019 or older so they show up on older phones.
 
 ## Adding a language
 

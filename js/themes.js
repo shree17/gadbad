@@ -5,8 +5,8 @@
  *
  * Each theme: id (stable, used for translations), name, icon (shown in the
  * header and share text), items: exactly 6 [emoji, name] pairs with distinct
- * emoji. Never reorder or replace the first 5: days #1 and #2 were played with
- * only the first 5 items of their theme, and their saved games depend on it.
+ * emoji. Never reorder or replace the first 5 items of the first theme (Food):
+ * day #1 was played with only those 5, and saved games depend on them.
  * Stick to emoji from Unicode 12 (2019) or older so they render on older phones.
  */
 window.GADBAD_THEMES = [
