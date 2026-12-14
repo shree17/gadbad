@@ -1,6 +1,6 @@
 // Offline support. Always tries the network first so players get updates
 // straight away; falls back to the saved copy when offline.
-var CACHE = 'gadbad-v4';
+var CACHE = 'gadbad-v5';
 var SHELL = ['./', 'index.html', 'css/styles.css', 'js/themes.js', 'js/i18n.js', 'js/app.js', 'img/icon.svg', 'img/icon-192.png'];
 
 self.addEventListener('install', function (e) {

@@ -5,23 +5,27 @@
   var SITE='https://shree17.github.io/gadbad/';
   var LAUNCH=Date.UTC(2026,11,7); // puzzle #1
   var DIST_MAX=12;                // longest game shown in the distribution chart
-  // Day #1 was played with 5 items and 10 swaps. Every later day, and practice,
-  // uses 6 items and 12 swaps. Keep this so old saved games still load.
-  function rulesFor(day){return day===1?{n:5,max:10}:{n:6,max:12}}
-  // Day #2 started out with 5 items and was switched to 6 the same day. Anyone
-  // who finished the 5-item version gets a fresh go, and that result is taken
-  // back out of their stats so it isn't counted twice.
-  function resetOldDay2(s){
+  // Rules by puzzle number. Past days keep the rules they were played with so
+  // old saved games still load. Practice (day 0) uses the current rules.
+  //   #1: 5 items, 10 swaps   #2–#7: 6 items, 12 swaps   #8 on: 5 items, 10 swaps
+  function rulesFor(day){return day>=2&&day<=7?{n:6,max:12}:{n:5,max:10}}
+  // Days whose rules changed partway through the day: {day: item count before}.
+  // Anyone who played the old version that day gets a fresh go, and that result
+  // is taken back out of their stats so it isn't counted twice.
+  var SWITCHED={2:5,8:6};
+  function resetSwitchedDay(s,day){
     var td=s.today;
-    if(!td||td.day!==2||!td.cur||td.cur.length!==5)return false;
+    if(!SWITCHED[day]||!td||td.day!==day||!td.cur||td.cur.length!==SWITCHED[day])return false;
     if(td.status==='won'){
       var old=s.streak;
       s.played=Math.max(0,s.played-1);s.wins=Math.max(0,s.wins-1);
       if(s.dist[td.seq.length])s.dist[td.seq.length]--;
-      if(s.lastWin===2){s.streak=Math.max(0,old-1);s.lastWin=s.streak>0?1:0;if(s.best===old&&old>s.streak)s.best=Math.max(s.streak,old-1)}
+      if(s.lastWin===day){s.streak=Math.max(0,old-1);s.lastWin=s.streak>0?day-1:0;if(s.best===old&&old>s.streak)s.best=Math.max(s.streak,old-1)}
     }else if(td.status==='lost'){
       s.played=Math.max(0,s.played-1);s.fails=Math.max(0,(s.fails||0)-1);
-      s.streak=s.lastWin===1?Math.max(1,s.streak):0;
+      // The loss zeroed the streak and the old value wasn't saved. If they won
+      // yesterday, the best guess is their best streak (capped to the days possible).
+      s.streak=s.lastWin===day-1?Math.max(1,Math.min(s.best,day-1)):0;
     }
     s.today=null;return true;
   }
@@ -63,7 +67,7 @@
   function rating(n){return n<=Math.floor(MAX*.5)?['🏆',t('r_genius')]:n<=Math.floor(MAX*.7)?['🔥',t('r_great')]:n<=Math.floor(MAX*.9)?['👍',t('r_good')]:['😅',t('r_phew')]}
 
   /* ---------- state ---------- */
-  var N=6,MAX=12,theme,startScore=0,secret,cur,sel=null,over=false,seq=[],practice=false,els=[],dayNum=1,status='play';
+  var N=5,MAX=10,theme,startScore=0,secret,cur,sel=null,over=false,seq=[],practice=false,els=[],dayNum=1,status='play';
   function score(){var c=0;for(var i=0;i<N;i++)if(cur[i]===secret[i])c++;return c}
 
   function build(){
@@ -111,7 +115,7 @@
     startScore=score();seq=[];sel=null;over=false;status='play';
     if(!prac){
       var st=loadStats();
-      if(dayNum===2&&resetOldDay2(st))saveStats(st);
+      if(resetSwitchedDay(st,dayNum))saveStats(st);
       var td=st.today;
       if(td&&td.day===dayNum&&td.cur&&td.cur.length===N){cur=td.cur.slice();seq=td.seq.slice();startScore=td.s0;status=td.status}
     }

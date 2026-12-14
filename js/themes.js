@@ -4,9 +4,9 @@
  * list only: inserting or reordering changes which set past and future days use.
  *
  * Each theme: id (stable, used for translations), name, icon (shown in the
- * header and share text), items: exactly 6 [emoji, name] pairs with distinct
- * emoji. Never reorder or replace the first 5 items of the first theme (Food):
- * day #1 was played with only those 5, and saved games depend on them.
+ * header and share text), items: 6 [emoji, name] pairs with distinct emoji.
+ * Puzzles use the first 5 (puzzles #2 to #7 used all 6). Never reorder or
+ * replace existing items: saved games refer to items by position.
  * Stick to emoji from Unicode 12 (2019) or older so they render on older phones.
  */
 window.GADBAD_THEMES = [
