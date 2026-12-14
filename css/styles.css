@@ -20,6 +20,12 @@ h1{font-size:34px;margin:0;letter-spacing:-.03em;line-height:1.1;padding-top:12p
 .q svg{width:15px;height:15px;fill:currentColor}
 .theme{margin:8px 0 14px;color:var(--mute);font-size:15px;min-height:22px}
 .theme b{color:var(--ink)}
+.rules{margin:-4px 0 12px;padding:10px 14px;border-radius:12px;background:var(--neutral);font-size:14px;line-height:1.4}
+.rules p{margin:0}
+.rules p+p{margin-top:2px;color:var(--mute)}
+#rgoal{font-weight:700}
+.hint{margin:10px 4px 0;min-height:20px;text-align:center;color:var(--mute);font-size:14px;line-height:1.35}
+.hint:empty{display:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
 .btn{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none;display:inline-block}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}

@@ -101,7 +101,7 @@
   function newRound(prac){
     practice=prac;dayNum=dayNumber();
     var rules=rulesFor(prac?0:dayNum);N=rules.n;MAX=rules.max;
-    applyText($('help'));
+    applyText($('help'));showRules();
     var r;
     if(prac){r=Math.random;theme=THEMES[Math.floor(Math.random()*THEMES.length)]}
     else{r=rng(dayNum*2654435761+12345);theme=themeFor(dayNum)}
@@ -139,8 +139,8 @@
   function pick(id){
     if(over)return;
     var s=cur.indexOf(id);
-    if(sel===null){sel=s;place();return}
-    if(sel===s){sel=null;place();return}
+    if(sel===null){sel=s;place();hint(t('hintPicked',{item:itemName(theme,id)}));return}
+    if(sel===s){sel=null;place();hint(t('hintStart'));return}
     var a=sel,b=s,before=score();sel=null;
     var x=cur[a];cur[a]=cur[b];cur[b]=x;
     var c=score();seq.push(c);
@@ -163,9 +163,16 @@
     var ps=$('pips').children;for(var i=0;i<ps.length;i++)ps[i].classList.toggle('on',i<c);
     $('stat').textContent=c===N?t('allRight',{total:N}):t('nRight',{n:c,total:N});
     var ch=$('dchip');
-    if(d===null){ch.textContent=t('tapTwo');ch.className='dchip'}
-    else if(d===undefined){ch.textContent='';ch.className='dchip'}
-    else{ch.textContent=d>0?'▲ +'+d:d<0?'▼ −'+(-d):'= 0';ch.className='dchip '+(d>0?'up':d<0?'down':'')}
+    if(d===null||d===undefined){ch.textContent='';ch.className='dchip';hint(t('hintStart'))}
+    else{
+      ch.textContent=d>0?'▲ +'+d:d<0?'▼ −'+(-d):'= 0';ch.className='dchip '+(d>0?'up':d<0?'down':'');
+      hint(d>0?t('hintUp',{d:d}):d<0?t('hintDown',{d:-d}):t('hintSame'));
+    }
+  }
+  function hint(msg){$('hint').textContent=msg}
+  function showRules(){
+    $('rgoal').textContent=t('rulesGoal',{total:N});
+    $('rhow').textContent=t('rulesHow',{max:MAX});
   }
   function dots(){
     var box=$('sdots');box.innerHTML='';
@@ -229,7 +236,7 @@
   function openResults(){fillResults();openModal('results','resclose')}
 
   function finish(st,restored){
-    over=true;sel=null;status=st;place();
+    over=true;sel=null;status=st;place();hint('');
     var won=st==='won';
     if(!practice&&!restored){
       var s=loadStats();
